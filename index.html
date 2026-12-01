@@ -1,441 +1,333 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Melo Cuidar e Servir — Portaria e controle de acesso em Ribeirão Preto</title>
-<meta name="description" content="Portaria qualificada, controle de acesso e apoio operacional para escolas, condomínios, empresas e eventos em Ribeirão Preto e região. Equipe identificada, escala documentada, registro de ocorrências.">
+<title>Melo Cuidar e Servir · Portaria e controle de acesso em Ribeirão Preto</title>
+<link rel="canonical" href="https://melocuidareservir.com.br/">
+<meta name="description" content="Desde 2014 prestando serviços em Ribeirão Preto e região: portaria, recepção, controle de acesso, limpeza, zeladoria e staff em eventos corporativos, formaturas, casamentos, feiras e congressos. Equipe treinada e interlocutor único.">
 <meta property="og:title" content="Melo Cuidar e Servir">
-<meta property="og:description" content="Portaria qualificada e controle de acesso com processo documentado. Ribeirão Preto e região.">
+<meta property="og:description" content="Portaria, controle de acesso e apoio operacional com interlocutor único. Ribeirão Preto e região.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://melocuidareservir.com.br/">
+<meta property="og:image" content="https://melocuidareservir.com.br/img/hero_acesso.jpg">
+<link rel="icon" href="img/simbolo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --tinta:#16130F;
-  --tinta-70:rgba(22,19,15,.70);
-  --ouro:#AC7E26;
-  --ouro-claro:#E2C07A;
-  --ouro-fundo:rgba(172,126,38,.10);
-  --creme:#F7F3EB;
-  --creme-alt:#FBF8F2;
-  --texto:#4A443B;
-  --linha:rgba(172,126,38,.28);
-  --zap:#1FA855;
-  --max:1120px;
+  --creme:#F6F1E7; --creme2:#FBF8F2; --ouro:#B0842F; --ouro2:#D9B56A; --ourol:#E6D3A8;
+  --tinta:#141210; --grafite:#2A2622; --cinza:#5E554A; --verde:#1FAF5A;
+  --serif:"Playfair Display",Georgia,serif; --sans:"Montserrat",Arial,sans-serif; --marca:"Cinzel",Georgia,serif;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{
-  margin:0;background:var(--creme);color:var(--texto);
-  font-family:Montserrat,system-ui,sans-serif;font-size:17px;line-height:1.65;
-  -webkit-font-smoothing:antialiased;
-}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:var(--tinta);margin:0 0 .5em;font-weight:700;line-height:1.15}
-h1{font-size:clamp(2.1rem,5.4vw,3.5rem)}
-h2{font-size:clamp(1.7rem,3.6vw,2.5rem)}
-h3{font-size:1.18rem;font-weight:600}
-p{margin:0 0 1.1em;max-width:64ch}
-a{color:inherit}
+body{overflow-x:hidden;background:var(--creme);color:var(--tinta);font-family:var(--sans);font-weight:500;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 26px}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.k{font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--ouro)}
+h1,h2,h3{font-family:var(--serif);font-weight:800;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.2vw,50px)}
+h2 em,h1 em{font-style:normal;color:var(--ouro2)}
+.fio{width:64px;height:3px;background:var(--ouro);margin:18px 0 22px}
+.fio.c{margin-inline:auto}
 
-/* ---------- barra superior ---------- */
-.topo{background:var(--ouro);height:6px}
+/* moldura dupla com cantoneiras, como nas peças */
+.moldura{position:relative;border:2px solid var(--ouro);padding:clamp(28px,5vw,64px)}
+.moldura::before{content:"";position:absolute;inset:10px;border:1px solid var(--ourol);pointer-events:none}
+.cant{position:absolute;width:44px;height:44px;border-color:var(--ouro);border-style:solid;pointer-events:none}
+.cant.tl{top:-8px;left:-8px;border-width:6px 0 0 6px}.cant.tr{top:-8px;right:-8px;border-width:6px 6px 0 0}
+.cant.bl{bottom:-8px;left:-8px;border-width:0 0 6px 6px}.cant.br{bottom:-8px;right:-8px;border-width:0 6px 6px 0}
 
-/* ---------- nav ---------- */
-nav{position:sticky;top:0;z-index:40;background:rgba(247,243,235,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
-.nav-in{max-width:var(--max);margin:0 auto;padding:12px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.marca{display:flex;align-items:center;text-decoration:none}
-.marca img{width:186px;height:auto}
-@media(max-width:520px){.marca img{width:150px}}
-.nav-links{display:flex;gap:26px;font-size:.86rem;font-weight:600}
-.nav-links a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
-.nav-links a:hover,.nav-links a:focus-visible{border-bottom-color:var(--ouro)}
-@media(max-width:860px){.nav-links{display:none}}
+/* topo */
+.barra{height:8px;background:linear-gradient(90deg,#8E6A22,var(--ouro2),#8E6A22)}
+header{position:sticky;top:0;z-index:20;background:rgba(251,248,242,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--ourol)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 0}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marca img{width:52px}
+.marca b{display:block;font-family:var(--marca);font-weight:700;font-size:26px;letter-spacing:.12em;line-height:1;color:var(--tinta)}
+.marca span{display:block;font-weight:700;font-size:9.5px;letter-spacing:.42em;color:var(--ouro);margin-top:5px;border-top:1.5px solid var(--ouro);padding-top:5px}
+.menu{display:flex;gap:26px;font-weight:600;font-size:15px}
+.menu a{text-decoration:none;color:var(--grafite)}
+.menu a:hover{color:var(--ouro)}
+.zap{display:inline-flex;align-items:center;gap:10px;background:var(--tinta);color:#F2DDA8;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 22px;font-size:16px;white-space:nowrap}
+.zap svg{width:20px;height:20px;fill:currentColor}
+.zap.verde{background:var(--verde);color:#fff}
 
-/* ---------- hero ---------- */
-.hero{position:relative;color:#fff;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:url('img/hero.jpg') center 45%/cover no-repeat}
-.hero-veu{position:absolute;inset:0;background:linear-gradient(105deg,rgba(14,12,9,.94) 0%,rgba(14,12,9,.86) 42%,rgba(14,12,9,.52) 100%)}
-.hero-in{position:relative;max-width:var(--max);margin:0 auto;padding:96px 26px 88px}
-.hero-moldura{border:1px solid rgba(226,192,122,.34);padding:clamp(28px,5vw,52px);max-width:720px;position:relative}
-.hero-moldura::before,.hero-moldura::after{content:"";position:absolute;width:46px;height:46px;border:2px solid var(--ouro-claro)}
-.hero-moldura::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
-.hero-moldura::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
-.hero-logo{width:158px;margin-bottom:26px}
-@media(max-width:620px){.hero-logo{width:128px}}
-.hero h1{color:#fff;margin-bottom:.42em}
-.hero h1 em{font-style:normal;color:var(--ouro-claro)}
-.hero p{color:rgba(255,255,255,.9);font-size:1.07rem;max-width:52ch;margin-bottom:2em}
-.selo-hero{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;font-weight:700;letter-spacing:.16em;color:var(--ouro-claro);margin-bottom:22px}
-.selo-hero i{width:26px;height:1px;background:var(--ouro-claro);display:block}
-.hero-acoes{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+/* hero */
+.hero{padding:34px 0 0}
+.painel{position:relative;min-height:600px;background:#0d0b09 url(img/hero_acesso.jpg) right center/cover no-repeat;display:flex;align-items:center}
+.painel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,8,6,.94) 0%,rgba(10,8,6,.82) 42%,rgba(10,8,6,.25) 75%,rgba(10,8,6,.1) 100%)}
+.hero-txt{position:relative;z-index:2;max-width:700px;padding:70px clamp(26px,5vw,70px) 120px}
+.hero h1{font-size:clamp(42px,6vw,78px);color:#fff;margin:18px 0 22px}
+.hero p{color:#E9E1D2;font-size:19px;max-width:520px}
+.acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;align-items:center}
+.acoes a{flex:0 0 auto}
+.btn-linha{display:inline-flex;align-items:center;border:1.5px solid var(--ouro2);color:#F2DDA8;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 24px}
+.selo-hero{position:absolute;z-index:3;left:50%;bottom:-86px;transform:translateX(-50%);width:172px;height:172px;border-radius:50%;background:var(--creme2);border:5px solid var(--ouro);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.selo-hero img{width:112px}
+.bloco-marca{text-align:center;padding:112px 0 10px}
+.bloco-marca b{font-family:var(--marca);font-weight:700;font-size:clamp(46px,6vw,68px);letter-spacing:.14em;line-height:1}
+.bloco-marca i{display:block;width:150px;height:3px;background:var(--ouro);margin:14px auto}
+.bloco-marca span{font-weight:800;font-size:15px;letter-spacing:.6em;color:var(--ouro)}
 
-/* ---------- botões ---------- */
-.btn{display:inline-flex;align-items:center;gap:11px;font-family:Montserrat,sans-serif;font-weight:700;
-  font-size:.94rem;letter-spacing:.02em;padding:15px 28px;border-radius:999px;text-decoration:none;
-  border:1px solid transparent;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
-.btn:focus-visible{outline:3px solid var(--ouro-claro);outline-offset:3px}
-.btn-zap{background:var(--zap);color:#fff;box-shadow:0 6px 20px rgba(31,168,85,.3)}
-.btn-zap:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(31,168,85,.4)}
-.btn-linha{border-color:rgba(255,255,255,.42);color:#fff}
-.btn-linha:hover{background:rgba(255,255,255,.1)}
-.btn-ouro{background:var(--ouro);color:#fff}
-.btn-ouro:hover{transform:translateY(-2px);background:#96691C}
-.btn svg{width:19px;height:19px;flex:0 0 auto}
+/* faixa de selos */
+.faixa{margin:44px 0 0;border-block:1px solid var(--ourol);background:var(--creme2)}
+.faixa .wrap{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 46px;padding:20px 0;font-size:15px;color:var(--grafite)}
+.faixa b{color:var(--ouro)}
 
-/* ---------- faixa de credenciais ---------- */
-.faixa{background:var(--tinta);color:rgba(255,255,255,.82);padding:18px 0;font-size:.8rem}
-.faixa-in{max-width:var(--max);margin:0 auto;padding:0 26px;display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:center;align-items:center;text-align:center}
-.faixa b{color:var(--ouro-claro);font-weight:700}
-.faixa-selo{width:56px;height:auto;flex:0 0 auto}
-@media(max-width:620px){.faixa-selo{width:46px}}
+section{padding:clamp(70px,9vw,110px) 0}
 
-/* ---------- seções ---------- */
-section{padding:84px 0}
-.sec-alt{background:var(--creme-alt)}
-.cabeca{max-width:620px;margin-bottom:48px}
-.cabeca p{color:var(--texto);font-size:1.04rem}
-.regua{width:54px;height:3px;background:var(--ouro);margin-bottom:24px}
+/* serviços */
+.serv-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:start}
+.serv-foto{position:sticky;top:110px}
+.serv-foto img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.lista-serv{display:grid;gap:18px;margin-top:30px}
+.card{position:relative;background:var(--creme2);border:1.5px solid var(--ourol);padding:26px 28px}
+.card::before,.card::after{content:"";position:absolute;width:22px;height:22px;border-color:var(--ouro);border-style:solid}
+.card::before{top:-2px;left:-2px;border-width:3px 0 0 3px}.card::after{bottom:-2px;right:-2px;border-width:0 3px 3px 0}
+.card h3{font-size:25px;margin-bottom:8px}
+.card p{color:var(--cinza)}
 
-/* ---------- serviços (lista editorial, não cards) ---------- */
-.servicos{border-top:1px solid var(--linha)}
-.servico{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:12px 48px;
-  padding:30px 0;border-bottom:1px solid var(--linha);align-items:start}
-.servico h3{margin:0;color:var(--tinta)}
-.servico p{margin:0;font-size:.97rem}
-@media(max-width:720px){.servico{grid-template-columns:1fr;gap:6px}}
+/* como trabalhamos: faixa dourada */
+.dourado{background:linear-gradient(180deg,#E2BE6E 0%,#C99A45 55%,#B8873A 100%);color:var(--tinta)}
+.dourado .k{color:var(--tinta)}
+.dourado .moldura{border-color:var(--tinta)}
+.dourado .moldura::before{border-color:rgba(20,18,16,.25)}
+.dourado .cant{border-color:var(--tinta)}
+.dourado .intro{max-width:720px;margin:0 auto;text-align:center;font-weight:600}
+.etapas{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.etapa{background:rgba(255,250,240,.35);border:2px solid var(--tinta);border-radius:18px;padding:28px}
+.etapa .n{display:inline-block;background:var(--tinta);color:#F2DDA8;font-weight:800;font-size:12px;letter-spacing:.3em;border-radius:999px;padding:6px 14px}
+.etapa h3{font-size:27px;margin:16px 0 8px}
 
-/* ---------- diferenciais ---------- */
-.difs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--linha)}
-.dif{padding:36px 30px;border-right:1px solid var(--linha)}
-.dif:last-child{border-right:0}
-.dif-n{font-family:Cinzel,serif;font-size:.82rem;font-weight:700;color:var(--ouro);letter-spacing:.1em;margin-bottom:14px}
-.dif h3{font-size:1.1rem;margin-bottom:.5em}
-.dif p{font-size:.92rem;margin:0}
-@media(max-width:820px){.difs{grid-template-columns:1fr}.dif{border-right:0;border-bottom:1px solid var(--linha)}.dif:last-child{border-bottom:0}}
+/* governança: escuro */
+.escuro{background:#100E0C;color:#EDE5D6}
+.gov{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.gov img{width:240px}
+.gov h2{color:#fff}
+.gov p{color:#CFC5B4;margin-top:14px;max-width:680px}
+.gov .lema{font-family:var(--serif);font-style:italic;font-weight:700;color:var(--ouro2);font-size:24px;margin-top:26px}
 
-/* ---------- segmentos ---------- */
-.segs{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
-.seg{background:#fff;border:1px solid var(--linha);border-top:3px solid var(--ouro);padding:32px 30px}
-.seg h3{margin-bottom:.55em}
-.seg p{font-size:.95rem;margin-bottom:.9em}
-.seg ul{margin:0;padding-left:0;list-style:none;font-size:.9rem}
-.seg li{padding-left:20px;position:relative;margin-bottom:7px;line-height:1.5}
-.seg li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;background:var(--ouro);transform:rotate(45deg)}
-.seg .lei{margin-top:14px;padding-top:14px;border-top:1px solid var(--linha);font-size:.84rem;color:var(--tinta);font-weight:600}
-@media(max-width:760px){.segs{grid-template-columns:1fr}}
+/* onde atuamos */
+.amb{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.amb .card ul{list-style:none;margin-top:14px}
+.amb .card li{padding:7px 0 7px 26px;position:relative;font-weight:600;font-size:15.5px;border-top:1px solid var(--ourol)}
+.amb .card li::before{content:"";position:absolute;left:4px;top:15px;width:9px;height:9px;transform:rotate(45deg);background:var(--ouro)}
+.lei{margin-top:14px;font-size:14px;color:var(--cinza);font-style:italic}
 
-/* ---------- prova / contrato ---------- */
-.prova{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.prova img{border:1px solid var(--linha)}
-@media(max-width:820px){.prova{grid-template-columns:1fr;gap:32px}}
-.cite{border-left:3px solid var(--ouro);padding-left:22px;margin:26px 0 0;font-family:"Playfair Display",serif;
-  font-size:1.12rem;font-style:italic;color:var(--tinta);line-height:1.5}
-.selo-bloco{display:flex;align-items:center;gap:18px;margin-top:30px;padding-top:26px;border-top:1px solid var(--linha)}
-.selo-bloco img{width:74px;flex:0 0 auto}
-.selo-bloco p{margin:0;font-size:.88rem;color:var(--texto);max-width:38ch}
+/* eventos: foto + credencial */
+.eventos{position:relative;background:#0d0b09 url(img/eventos_congresso.jpg) center 30%/cover no-repeat;color:#fff}
+.eventos::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,8,6,.9),rgba(10,8,6,.55))}
+.eventos .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.eventos p{color:#E6DCCB;margin-top:14px;max-width:560px}
+.credencial{position:relative;justify-self:center;width:min(380px,100%);margin-top:90px}
+.credencial .cord{position:absolute;left:50%;top:-110px;width:120px;height:120px;transform:translateX(-50%)}
+.credencial .cord::before,.credencial .cord::after{content:"";position:absolute;top:0;width:12px;height:118px;background:linear-gradient(#8E6A22,var(--ouro2));border-radius:4px}
+.credencial .cord::before{left:22px;transform:rotate(-9deg)}.credencial .cord::after{right:22px;transform:rotate(9deg)}
+.cracha{position:relative;background:var(--creme2);color:var(--tinta);border:3px solid var(--ouro);border-radius:22px;padding:34px 30px 28px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.cracha .furo{width:72px;height:12px;border:1.5px solid var(--ourol);border-radius:8px;margin:-16px auto 18px}
+.cracha img{width:78px;margin:0 auto}
+.cracha b{display:block;font-family:var(--marca);font-weight:700;font-size:32px;letter-spacing:.14em;margin-top:6px}
+.cracha .sub{font-weight:800;font-size:10px;letter-spacing:.5em;color:var(--ouro)}
+.cracha .tarja{background:var(--tinta);color:#F2DDA8;font-weight:800;letter-spacing:.3em;font-size:13px;border-radius:999px;padding:10px;margin:20px 0 14px}
+.cracha ul{list-style:none;font-weight:800;font-size:17px;line-height:1.9}
+.cracha .tags{margin-top:12px;padding-top:12px;border-top:1px solid var(--ourol);font-size:13px;font-weight:600;color:var(--cinza)}
 
-/* ---------- faq ---------- */
-.faq{border-top:1px solid var(--linha);max-width:820px}
-details{border-bottom:1px solid var(--linha)}
-summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;font-weight:600;color:var(--tinta);
-  font-size:1.02rem;position:relative;line-height:1.4}
+/* faq */
+.faq{max-width:860px;margin:36px auto 0}
+details{background:var(--creme2);border:1.5px solid var(--ourol);margin-bottom:12px}
+summary{cursor:pointer;list-style:none;padding:20px 56px 20px 24px;font-family:var(--serif);font-weight:700;font-size:20px;position:relative}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";position:absolute;right:8px;top:50%;width:11px;height:11px;
-  border-right:2px solid var(--ouro);border-bottom:2px solid var(--ouro);
-  transform:translateY(-70%) rotate(45deg);transition:transform .2s ease}
-details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
-summary:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
-details p{padding:0 0 24px;font-size:.96rem;margin:0}
+summary::after{content:"+";position:absolute;right:22px;top:12px;font-family:var(--sans);font-size:28px;color:var(--ouro)}
+details[open] summary::after{content:"–"}
+details p{padding:0 24px 22px;color:var(--cinza)}
 
-/* ---------- cta final ---------- */
-.fechamento{background:var(--tinta);color:#fff;text-align:center;position:relative;overflow:hidden}
-.fechamento::before{content:"";position:absolute;inset:0;
-  background:radial-gradient(ellipse at 50% 0%,rgba(172,126,38,.20),transparent 62%)}
-.fechamento .wrap{position:relative}
-.fechamento img{width:176px;margin:0 auto 30px}
-.fechamento h2{color:#fff}
-.fechamento p{color:rgba(255,255,255,.86);margin:0 auto 32px;max-width:48ch}
+/* cta */
+.cta{text-align:center}
+.cta .moldura{background:var(--creme2);max-width:900px;margin:0 auto}
+.cta img{width:120px;margin:0 auto 10px}
+.cta p{max-width:620px;margin:16px auto 28px;color:var(--cinza)}
+.zap.grande{font-size:20px;padding:16px 30px}
 
-/* ---------- rodapé ---------- */
-footer{background:#0E0C09;color:rgba(255,255,255,.6);font-size:.84rem;padding:54px 0 30px}
-.rod{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
-.rod h4{font-family:Cinzel,serif;color:var(--ouro-claro);font-size:.86rem;letter-spacing:.08em;margin:0 0 16px;font-weight:700}
-.rod a{color:rgba(255,255,255,.68);text-decoration:none;display:block;margin-bottom:9px}
-.rod a:hover{color:var(--ouro-claro)}
-.rod-logo{width:200px;margin-bottom:20px}
-.rod-fim{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:22px;
-  display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;font-size:.76rem}
-@media(max-width:760px){.rod{grid-template-columns:1fr;gap:32px}}
+/* rodapé */
+footer{background:var(--creme2);border-top:4px solid var(--ouro);padding:56px 0 26px}
+.rod{display:grid;grid-template-columns:auto 1.2fr .8fr .9fr;gap:40px;align-items:start}
+.rod .medalha{width:150px}
+.rod h4{font-family:var(--serif);font-size:19px;margin-bottom:12px}
+.rod a{display:block;text-decoration:none;color:var(--grafite);font-weight:600;padding:3px 0}
+.rod a:hover{color:var(--ouro)}
+.rod a.marca{display:flex;padding:0}
+.rod .desc{color:var(--cinza);margin:12px 0 16px}
+.rod-fim{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--ourol);margin-top:40px;padding-top:18px;font-size:14px;color:var(--cinza)}
+.credito{text-align:center;font-size:14px;color:var(--cinza);margin-top:16px}
+.credito a{display:inline;color:var(--ouro);font-weight:700;text-decoration:none}
+.flutua{position:fixed;right:20px;bottom:20px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 
-/* ---------- botão flutuante whatsapp ---------- */
-.zap-flutua{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:11px;
-  background:var(--zap);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;
-  padding:14px 22px;border-radius:999px;box-shadow:0 8px 26px rgba(0,0,0,.26);
-  transition:transform .16s ease,box-shadow .16s ease}
-.zap-flutua:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.34)}
-.zap-flutua:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.zap-flutua svg{width:22px;height:22px}
-@media(max-width:620px){.zap-flutua span{display:none}.zap-flutua{padding:16px;right:16px;bottom:16px}}
+@media (max-width:900px){
+  .menu{display:none}
+  .serv-grid,.eventos .wrap,.gov{grid-template-columns:1fr}
+  .serv-foto{position:static}
+  .etapas,.amb{grid-template-columns:1fr}
+  .gov img{width:170px;margin:0 auto}
+  .rod{grid-template-columns:1fr}
+  .painel{min-height:540px;background-position:70% center}
+  .painel::after{background:linear-gradient(180deg,rgba(10,8,6,.55),rgba(10,8,6,.92))}
+  .hero-txt{padding:60px 24px 120px}
+  .nav .zap span{display:none}
+}
 </style>
 </head>
 <body>
-
-<div class="topo"></div>
-
-<nav>
-  <div class="nav-in">
-    <a class="marca" href="#topo" aria-label="Melo Cuidar e Servir">
-      <img src="img/logo_nav.png" alt="Melo Cuidar e Servir">
-    </a>
-    <div class="nav-links">
-      <a href="#servicos">Serviços</a>
-      <a href="#processo">Como trabalhamos</a>
-      <a href="#segmentos">Onde atuamos</a>
-      <a href="#duvidas">Dúvidas</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero" id="topo">
-  <div class="hero-bg" role="presentation"></div>
-  <div class="hero-veu" role="presentation"></div>
-  <div class="hero-in">
-    <div class="hero-moldura">
-      <img class="hero-logo" src="img/logo_escuro.png" alt="Melo Cuidar e Servir">
-      <div class="selo-hero"><i></i> RIBEIRÃO PRETO E REGIÃO</div>
-      <h1>Portaria e controle de acesso com <em>processo documentado</em>.</h1>
-      <p>Equipe treinada e identificada, escala registrada por escrito e relatório à disposição da direção. Para escolas, condomínios, empresas e eventos.</p>
-      <div class="hero-acoes">
-        <a class="btn btn-zap" href="https://wa.me/message/SW2OB5ROY3AGO1" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37s-1.04 1.02-1.04 2.48 1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.22.85.86-3.14-.2-.32a8.2 8.2 0 01-1.26-4.36c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.23 8.24z"/></svg>
-          Falar no WhatsApp
-        </a>
-        <a class="btn btn-linha" href="#processo">Ver como trabalhamos</a>
-      </div>
-    </div>
+<div class="barra"></div>
+<header>
+  <div class="wrap nav">
+    <a class="marca" href="#topo"><img src="img/simbolo.png" alt=""><div><b>MELO</b><span>CUIDAR E SERVIR</span></div></a>
+    <nav class="menu"><a href="#servicos">Serviços</a><a href="#processo">Como trabalhamos</a><a href="#atuacao">Onde atuamos</a><a href="#duvidas">Dúvidas</a></nav>
+    <a class="zap" href="https://wa.me/message/SW2OB5ROY3AGO1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>(16) 99652-3003</span></a>
   </div>
 </header>
 
-<div class="faixa">
-  <div class="faixa-in">
-    <img class="faixa-selo" src="img/brasao.png" alt="Selo Melo — Cuidar e Servir com Excelência">
-    <span><b>CNPJ</b> 45.574.877/0001-24</span>
-    <span><b>Contrato</b> formal e escopo definido</span>
-    <span><b>Equipe</b> registrada e identificada</span>
+<main id="topo">
+<div class="hero">
+  <div class="wrap">
+    <div class="painel">
+      <span class="cant tl"></span><span class="cant tr"></span><span class="cant bl"></span><span class="cant br"></span>
+      <div class="hero-txt">
+        <div class="k">Desde 2014 · Ribeirão Preto e região</div>
+        <h1>Portaria, limpeza e apoio operacional com <em>método</em>.</h1>
+        <p>Equipe treinada, interlocutor único e relatório à disposição da direção. Para escolas, condomínios, empresas e eventos.</p>
+        <div class="acoes">
+          <a class="zap verde" href="https://wa.me/message/SW2OB5ROY3AGO1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Falar no WhatsApp</a>
+          <a class="btn-linha" href="#processo">Ver como trabalhamos</a>
+        </div>
+      </div>
+      <div class="selo-hero"><img src="img/simbolo.png" alt="Símbolo Melo"></div>
+    </div>
+    <div class="bloco-marca"><b>MELO</b><i></i><span>CUIDAR E SERVIR</span></div>
   </div>
 </div>
 
+<div class="faixa"><div class="wrap"><span><b>Desde 2014</b> prestando serviços</span><span><b>CNPJ</b> 70.383.356/0001-37</span><span><b>Contrato</b> formal e escopo definido</span><span><b>Interlocutor</b> único para toda a operação</span></div></div>
+
 <section id="servicos">
-  <div class="wrap">
-    <div class="cabeca">
-      <div class="regua"></div>
-      <h2>O que fazemos</h2>
-      <p>Quatro frentes de apoio operacional, contratadas juntas ou separadamente, com escopo definido por contrato.</p>
-    </div>
-
-    <div class="servicos">
-      <div class="servico">
-        <h3>Portaria qualificada</h3>
-        <p>Agente no posto com conduta padronizada: identifica quem chega, confirma o destino antes de liberar e registra a movimentação. Sem improviso.</p>
-      </div>
-      <div class="servico">
-        <h3>Controle de acesso</h3>
-        <p>Identificação, credenciamento e registro de entrada e saída. Visitante, prestador e fornecedor passam pelo mesmo procedimento, sem exceção.</p>
-      </div>
-      <div class="servico">
-        <h3>Apoio operacional</h3>
-        <p>Orientação de público, organização de fluxo e suporte à operação do dia a dia. Inclui recepção e equipe de limpeza quando o contrato prevê.</p>
-      </div>
-      <div class="servico">
-        <h3>Eventos</h3>
-        <p>Credenciamento na entrada, orientação de convidados e apoio do planejamento ao relatório final. Formatura, casamento, corporativo e confraternização.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec-alt" id="processo">
-  <div class="wrap">
-    <div class="cabeca">
-      <div class="regua"></div>
-      <h2>Presença é fácil. Processo é o que muda o resultado.</h2>
-      <p>Qualquer empresa coloca alguém na entrada. A diferença aparece quando algo foge do padrão — e é aí que a documentação decide.</p>
-    </div>
-
-    <div class="difs">
-      <div class="dif">
-        <div class="dif-n">ANTES</div>
-        <h3>Dimensionamento</h3>
-        <p>Levantamento de fluxo, pontos de acesso e horários de pico. A quantidade de postos vem da operação real, não de um número genérico.</p>
-      </div>
-      <div class="dif">
-        <div class="dif-n">DURANTE</div>
-        <h3>Escala documentada</h3>
-        <p>Agente, função e turno registrados por escrito. Se houver questionamento depois, existe documento — não versão.</p>
-      </div>
-      <div class="dif">
-        <div class="dif-n">DEPOIS</div>
-        <h3>Registro de ocorrências</h3>
-        <p>O que aconteceu fica documentado e disponível para a direção. É o que sustenta a diligência da instituição em qualquer apuração.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap prova">
+  <div class="wrap serv-grid">
     <div>
-      <div class="regua"></div>
-      <h2>Contratado por quem audita fornecedor</h2>
-      <p>Instituição com governança estruturada não escolhe apoio operacional por indicação e preço. Verifica regularidade fiscal e trabalhista, exige contrato com escopo definido e pede rastreabilidade da operação.</p>
-      <p>É esse conjunto que a Melo entrega — e o que permite atender desde condomínio residencial até escola com certificação internacional.</p>
-      <blockquote class="cite">Não basta estar na entrada. Precisa haver registro que comprove o que foi feito.</blockquote>
-      <div class="selo-bloco">
-        <img src="img/brasao.png" alt="">
-        <p>Cuidar e servir com excelência — o padrão que sustenta cada contrato.</p>
+      <div class="k">Serviços</div>
+      <h2>O que fazemos</h2>
+      <div class="fio"></div>
+      <p style="color:var(--cinza)">Quatro frentes de serviço, contratadas juntas ou separadamente, com escopo definido por contrato e um só contato para a operação inteira.</p>
+      <div class="lista-serv">
+        <div class="card"><h3>Portaria e recepção</h3><p>Agente no posto com conduta padronizada: identifica quem chega, confirma o destino antes de liberar e registra a movimentação. Recepção alinhada ao padrão da empresa ou do condomínio.</p></div>
+        <div class="card"><h3>Controle de acesso</h3><p>Identificação, credenciamento e registro de entrada e saída. Visitante, prestador e fornecedor passam pelo mesmo procedimento, sem exceção.</p></div>
+        <div class="card"><h3>Limpeza e zeladoria</h3><p>Limpeza de áreas comuns, escritórios e ambientes corporativos, com rotina definida em contrato. Zeladoria para manter o espaço em ordem no dia a dia.</p></div>
+        <div class="card"><h3>Staff em eventos</h3><p>Credenciamento, recepção, controle de acesso e orientação de público, do planejamento ao relatório final. Eventos corporativos, formaturas, casamentos, feiras e congressos.</p></div>
       </div>
     </div>
-    <img src="img/contrato.jpg" alt="Aperto de mãos sobre uma mesa de reunião, fechando contrato" loading="lazy">
+    <div class="serv-foto moldura" style="padding:14px"><span class="cant tl"></span><span class="cant br"></span><img src="img/portaria_hall.jpg" alt="Profissional da portaria em um hall de entrada"></div>
   </div>
 </section>
 
-<section class="sec-alt" id="segmentos">
+<section id="processo" class="dourado">
   <div class="wrap">
-    <div class="cabeca">
-      <div class="regua"></div>
-      <h2>Onde atuamos</h2>
-      <p>Cada ambiente tem um risco diferente. O protocolo é montado a partir dele.</p>
+    <div class="moldura" style="background:transparent">
+      <span class="cant tl"></span><span class="cant tr"></span><span class="cant bl"></span><span class="cant br"></span>
+      <div style="text-align:center"><div class="k">Como trabalhamos</div>
+      <h2 style="margin-top:12px">Presença é fácil.<br>Processo é o que muda o resultado.</h2><div class="fio c" style="background:var(--tinta)"></div></div>
+      <p class="intro">Qualquer empresa coloca alguém na entrada. A diferença aparece quando algo foge do padrão, e é aí que a documentação decide.</p>
+      <div class="etapas">
+        <div class="etapa"><span class="n">ANTES</span><h3>Dimensionamento</h3><p>Levantamento de fluxo, pontos de acesso e horários de pico. A quantidade de postos vem da operação real, não de um número genérico.</p></div>
+        <div class="etapa"><span class="n">DURANTE</span><h3>Interlocutor único</h3><p>Cada posto com agente, função e turno definidos, e uma pessoa da Melo para a direção acionar quando precisar.</p></div>
+        <div class="etapa"><span class="n">DEPOIS</span><h3>Registro de ocorrências</h3><p>O que aconteceu fica documentado e disponível para a direção. É o que sustenta a diligência da instituição em qualquer apuração.</p></div>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="segs">
-      <div class="seg">
-        <h3>Escolas</h3>
-        <p>A entrada é o primeiro contato da família com a instituição — e o ponto mais sensível da operação.</p>
-        <ul>
-          <li>Identificação de responsável, visitante e prestador</li>
-          <li>Registro de entrada e saída de alunos</li>
-          <li>Protocolo de acionamento definido e treinado</li>
-        </ul>
-        <p class="lei">A Lei 14.811/2024 tornou obrigatório o protocolo de proteção em estabelecimentos de ensino — públicos e privados.</p>
-      </div>
+<section class="escuro">
+  <div class="wrap gov">
+    <img src="img/brasao.png" alt="Brasão Melo: Cuidar e servir com excelência">
+    <div>
+      <div class="k">Governança</div>
+      <h2 style="margin-top:12px">Contratado por quem <em>audita fornecedor</em>.</h2>
+      <p>Instituição com governança estruturada não escolhe apoio operacional por indicação e preço. Verifica regularidade fiscal e trabalhista, exige contrato com escopo definido e pede rastreabilidade da operação.</p>
+      <p>É esse conjunto que a Melo entrega e o que permite atender desde condomínio residencial até escola com certificação internacional.</p>
+      <p class="lema">Cuidar e servir com excelência: o padrão que sustenta cada contrato.</p>
+    </div>
+  </div>
+</section>
 
-      <div class="seg">
-        <h3>Condomínios</h3>
-        <p>O síndico responde pela prestação dos serviços. Operação sem registro transfere esse risco para ele.</p>
-        <ul>
-          <li>Controle de quem entra, circula e sai</li>
-          <li>Conduta padronizada para entrega e prestador</li>
-          <li>Livro de ocorrências efetivamente preenchido</li>
-        </ul>
-      </div>
+<section id="atuacao">
+  <div class="wrap">
+    <div style="text-align:center"><div class="k">Onde atuamos</div><h2 style="margin-top:12px">Cada ambiente tem um risco diferente.</h2><div class="fio c"></div>
+    <p style="color:var(--cinza)">O protocolo é montado a partir dele.</p></div>
+    <div class="amb">
+      <div class="card"><h3>Escolas</h3><p>A entrada é o primeiro contato da família com a instituição e o ponto mais sensível da operação.</p><ul><li>Identificação de responsável, visitante e prestador</li><li>Registro de entrada e saída de alunos</li><li>Protocolo de acionamento definido e treinado</li></ul><p class="lei">A Lei 14.811/2024 instituiu medidas de proteção à criança e ao adolescente contra a violência nos estabelecimentos de ensino, públicos e privados.</p></div>
+      <div class="card"><h3>Condomínios</h3><p>O síndico responde pela prestação dos serviços. Operação sem registro transfere esse risco para ele.</p><ul><li>Controle de quem entra, circula e sai</li><li>Conduta padronizada para entrega e prestador</li><li>Livro de ocorrências efetivamente preenchido</li></ul></div>
+      <div class="card"><h3>Empresas</h3><p>Recepção e controle de acesso integrados, com a formalidade que auditoria e cliente esperam encontrar.</p><ul><li>Credenciamento de visitante e fornecedor</li><li>Recepção com conduta alinhada à empresa</li><li>Relatório periódico à gestão</li></ul></div>
+    </div>
+  </div>
+</section>
 
-      <div class="seg">
-        <h3>Empresas</h3>
-        <p>Recepção e controle de acesso integrados, com a formalidade que auditoria e cliente esperam encontrar.</p>
-        <ul>
-          <li>Credenciamento de visitante e fornecedor</li>
-          <li>Recepção com conduta alinhada à empresa</li>
-          <li>Relatório periódico à gestão</li>
-        </ul>
-      </div>
-
-      <div class="seg">
-        <h3>Eventos</h3>
-        <p>Quando o evento acontece sem problema, ninguém percebe o trabalho por trás. Esse é o objetivo.</p>
-        <ul>
-          <li>Credenciamento e conferência de lista</li>
-          <li>Orientação de público e organização de filas</li>
-          <li>Escala e briefing antes da abertura</li>
-        </ul>
-      </div>
+<section class="eventos" id="eventos">
+  <div class="wrap">
+    <div>
+      <div class="k">Eventos</div>
+      <h2 style="margin-top:12px;color:#fff">Quando o evento acontece sem problema, <em>ninguém percebe o trabalho por trás</em>.</h2>
+      <p>Esse é o objetivo. Staff para eventos corporativos, formaturas, casamentos, feiras e congressos: credenciamento, recepção e controle de acesso planejados com quem organiza, da lista de convidados à saída do último participante.</p>
+      <div class="acoes"><a class="zap verde" href="https://wa.me/message/SW2OB5ROY3AGO1" target="_blank" rel="noopener">Reservar a equipe</a></div>
+    </div>
+    <div class="credencial">
+      <div class="cord"></div>
+      <div class="cracha"><div class="furo"></div><img src="img/simbolo.png" alt=""><b>MELO</b><div class="sub">CUIDAR E SERVIR</div><div class="tarja">STAFF EM EVENTOS</div>
+        <ul><li>Eventos corporativos</li><li>Formaturas e casamentos</li><li>Feiras e congressos</li></ul><div class="tags">Credenciamento · Recepção · Controle de acesso</div></div>
     </div>
   </div>
 </section>
 
 <section id="duvidas">
   <div class="wrap">
-    <div class="cabeca">
-      <div class="regua"></div>
-      <h2>Dúvidas frequentes</h2>
-    </div>
-
+    <div style="text-align:center"><div class="k">Dúvidas frequentes</div><h2 style="margin-top:12px">Antes de contratar</h2><div class="fio c"></div></div>
     <div class="faq">
-      <details>
-        <summary>Quanto custa contratar portaria?</summary>
-        <p>O valor depende da quantidade de postos, da carga horária e da complexidade do fluxo. Por isso o orçamento vem depois do diagnóstico, não antes — proposta fechada sem conhecer a operação costuma vir errada para os dois lados. A avaliação inicial não tem custo.</p>
-      </details>
-      <details>
-        <summary>Como funciona o contrato?</summary>
-        <p>Contrato formal com escopo definido, quantidade de postos, carga horária e obrigações de cada parte. A Melo é responsável pelo vínculo e pelos encargos da equipe alocada. Documentação de regularidade fiscal e trabalhista fica disponível para conferência.</p>
-      </details>
-      <details>
-        <summary>Atende qual região?</summary>
-        <p>Ribeirão Preto e cidades da região. Para eventos, o atendimento pode se estender conforme o porte e a antecedência da contratação.</p>
-      </details>
-      <details>
-        <summary>Qual a diferença entre portaria e segurança privada?</summary>
-        <p>São atividades distintas. A Melo atua em portaria, controle de acesso e apoio operacional: identificar, registrar, orientar fluxo e acionar as instâncias competentes quando necessário. Vigilância patrimonial é atividade regulada pela Polícia Federal e exige autorização específica — não faz parte do nosso escopo.</p>
-      </details>
-      <details>
-        <summary>Em quanto tempo a equipe começa?</summary>
-        <p>Depende do dimensionamento e do porte da operação. Após o diagnóstico apresentamos o prazo junto com a proposta. Para eventos, quanto maior a antecedência, melhor o planejamento da escala.</p>
-      </details>
+      <details><summary>Quanto custa contratar portaria?</summary><p>O valor depende da quantidade de postos, da carga horária e da complexidade do fluxo. Por isso o orçamento vem depois do diagnóstico, não antes: proposta fechada sem conhecer a operação costuma vir errada para os dois lados. A avaliação inicial não tem custo.</p></details>
+      <details><summary>Como funciona o contrato?</summary><p>Contrato formal com escopo definido, quantidade de postos, carga horária e obrigações de cada parte. A Melo é responsável pelo vínculo e pelos encargos da equipe alocada. Documentação de regularidade fiscal e trabalhista fica disponível para conferência.</p></details>
+      <details><summary>Atende qual região?</summary><p>Ribeirão Preto e cidades da região. Para eventos, o atendimento pode se estender conforme o porte e a antecedência da contratação.</p></details>
+      <details><summary>O que fica fora do escopo da Melo?</summary><p>A Melo atua em portaria, recepção, controle de acesso, limpeza, zeladoria e staff em eventos: identificar, registrar, orientar o fluxo e acionar as instâncias competentes quando necessário. Atividades reguladas pela Polícia Federal, que exigem autorização específica, não fazem parte do nosso escopo.</p></details>
+      <details><summary>Em quanto tempo a equipe começa?</summary><p>Depende do dimensionamento e do porte da operação. Após o diagnóstico apresentamos o prazo junto com a proposta. Para eventos, quanto maior a antecedência, melhor o planejamento da escala.</p></details>
     </div>
   </div>
 </section>
 
-<section class="fechamento">
+<section class="cta" style="padding-top:0">
   <div class="wrap">
-    <img src="img/logo_escuro.png" alt="Melo Cuidar e Servir" loading="lazy">
-    <h2>Vamos avaliar o acesso do seu espaço</h2>
-    <p>O diagnóstico é sem custo e sem compromisso. Conversamos sobre o fluxo, os pontos de acesso e o que já existe de protocolo — e você recebe a leitura, contratando ou não.</p>
-    <a class="btn btn-zap" href="https://wa.me/message/SW2OB5ROY3AGO1" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37s-1.04 1.02-1.04 2.48 1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.22.85.86-3.14-.2-.32a8.2 8.2 0 01-1.26-4.36c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.23 8.24z"/></svg>
-      Falar no WhatsApp agora
-    </a>
+    <div class="moldura"><span class="cant tl"></span><span class="cant tr"></span><span class="cant bl"></span><span class="cant br"></span>
+      <img src="img/brasao.png" alt="">
+      <h2>Vamos avaliar o acesso do seu espaço</h2>
+      <p>O diagnóstico é sem custo e sem compromisso. Conversamos sobre o fluxo, os pontos de acesso e o que já existe de protocolo, e você recebe a leitura, contratando ou não.</p>
+      <a class="zap grande" href="https://wa.me/message/SW2OB5ROY3AGO1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>(16) 99652-3003</a>
+    </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
     <div class="rod">
+      <img class="medalha" src="img/brasao.png" alt="Brasão Melo">
       <div>
-        <img class="rod-logo" src="img/logo_nav_escuro.png" alt="Melo Cuidar e Servir">
-        <p style="margin:0;line-height:1.7">Portaria qualificada, controle de acesso e apoio operacional em Ribeirão Preto e região.<br>CNPJ 45.574.877/0001-24</p>
+        <a class="marca" href="#topo" style="padding:0"><img src="img/simbolo.png" alt=""><div><b>MELO</b><span>CUIDAR E SERVIR</span></div></a>
+        <p class="desc">Desde 2014 prestando serviços em Ribeirão Preto e região.<br>Melo Cuidar e Servir Ltda · CNPJ 70.383.356/0001-37</p>
       </div>
-      <div>
-        <h4>Serviços</h4>
-        <a href="#servicos">Portaria qualificada</a>
-        <a href="#servicos">Controle de acesso</a>
-        <a href="#servicos">Apoio operacional</a>
-        <a href="#servicos">Eventos</a>
-      </div>
-      <div>
-        <h4>Contato</h4>
-        <a href="https://wa.me/message/SW2OB5ROY3AGO1" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="mailto:melocuidareservir@gmail.com">melocuidareservir@gmail.com</a>
-        <a href="https://instagram.com/melocuidareservir" target="_blank" rel="noopener">@melocuidareservir</a>
-      </div>
+      <div><h4>Serviços</h4><a href="#servicos">Portaria e recepção</a><a href="#servicos">Controle de acesso</a><a href="#servicos">Limpeza e zeladoria</a><a href="#eventos">Staff em eventos</a></div>
+      <div><h4>Contato</h4><a href="https://wa.me/message/SW2OB5ROY3AGO1" target="_blank" rel="noopener">WhatsApp (16) 99652-3003</a><a href="mailto:melocuidareservir@gmail.com">melocuidareservir@gmail.com</a><a href="https://instagram.com/melocuidareservir" target="_blank" rel="noopener">@melocuidareservir</a></div>
     </div>
-    <div class="rod-fim">
-      <span>© <span id="ano">2026</span> Melo Security Service Ltda. Todos os direitos reservados.</span>
-      <span>Ribeirão Preto · São Paulo</span>
-    </div>
+    <div class="rod-fim"><span>© <span id="ano">2026</span> Melo Cuidar e Servir Ltda. Todos os direitos reservados.</span><span>Ribeirão Preto · São Paulo</span></div>
+    <p class="credito">Desenvolvido por <a href="https://gestb2bsistema.com.br" target="_blank" rel="noopener">gestb2bsistema.com.br</a> · <a href="https://gestb2c.com.br" target="_blank" rel="noopener">gestb2c.com.br</a></p>
   </div>
 </footer>
-
-<a class="zap-flutua" href="https://wa.me/message/SW2OB5ROY3AGO1" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37s-1.04 1.02-1.04 2.48 1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.22.85.86-3.14-.2-.32a8.2 8.2 0 01-1.26-4.36c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.23 8.24z"/></svg>
-  <span>WhatsApp</span>
-</a>
-
-<script>
-document.getElementById('ano').textContent=new Date().getFullYear();
-</script>
+<a class="zap verde flutua" href="https://wa.me/message/SW2OB5ROY3AGO1" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>WhatsApp</a>
+<script>document.getElementById('ano').textContent=new Date().getFullYear()</script>
 </body>
 </html>
